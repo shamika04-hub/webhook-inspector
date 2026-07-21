@@ -1,0 +1,87 @@
+:root {
+  /* Color tokens */
+  --ink-950: #0a0e17;
+  --ink-900: #0d1320;
+  --panel-800: #121a2b;
+  --panel-700: #182238;
+  --line-700: #253048;
+  --line-600: #33415f;
+  --text-hi: #eef1f7;
+  --text-mid: #b7c0d1;
+  --text-low: #7c869c;
+  --signal-amber: #f0a83a;
+  --signal-amber-dim: #7a5a26;
+  --packet-teal: #3fc1c9;
+  --packet-violet: #9b8cf2;
+  --alert-red: #ef5b6a;
+  --ok-green: #52c785;
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink-950);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(240, 168, 58, 0.07), transparent),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(63, 193, 201, 0.05), transparent);
+  color: var(--text-hi);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(240, 168, 58, 0.3);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-600); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-low); }
+
+:focus-visible {
+  outline: 2px solid var(--signal-amber);
+  outline-offset: 2px;
+}
+
+a { color: var(--packet-teal); }
+
+.mono { font-family: var(--font-mono); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  text-transform: uppercase;
+}
+
+.badge-GET { color: var(--packet-teal); background: rgba(63,193,201,0.12); border-color: rgba(63,193,201,0.3); }
+.badge-POST { color: var(--signal-amber); background: rgba(240,168,58,0.12); border-color: rgba(240,168,58,0.3); }
+.badge-PUT, .badge-PATCH { color: var(--packet-violet); background: rgba(155,140,242,0.12); border-color: rgba(155,140,242,0.3); }
+.badge-DELETE { color: var(--alert-red); background: rgba(239,91,106,0.12); border-color: rgba(239,91,106,0.3); }
+.badge-OTHER { color: var(--text-mid); background: rgba(183,192,209,0.1); border-color: rgba(183,192,209,0.25); }
